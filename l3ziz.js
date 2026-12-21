@@ -4,6 +4,7 @@ const CONFIG = {
   email: "sir.mitichedev@example.com",
   whatsapp: "https://wa.me/0670454333",
   github: "https://github.com/sir-mitichedev",
+  telegram: "https://t.me/sir_Mitiche",
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -21,11 +22,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* Contact links — CONFIG is the single source of truth */
-  const displayLink = (url) => url.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+  const displayLink = (url) => (url ? url.replace(/^https?:\/\//i, '').replace(/\/+$/, '') : '');
 
   const fillLink = (id, href, label) => {
     const link = document.getElementById(id);
-    if (!link) return;
+    if (!link || !href) return;
     link.href = href;
     if (label) {
       const labelEl = link.querySelector('.contact-link-label');
@@ -36,30 +37,39 @@ document.addEventListener('DOMContentLoaded', () => {
   fillLink('contact-whatsapp', CONFIG.whatsapp);
   fillLink('contact-email', `mailto:${CONFIG.email}`, CONFIG.email);
   fillLink('contact-github', CONFIG.github, displayLink(CONFIG.github));
-  fillLink('contact-linkedin', CONFIG.linkedin, displayLink(CONFIG.linkedin));
+  fillLink('contact-telegram', CONFIG.telegram, displayLink(CONFIG.telegram));
 
   /* Theme toggle */
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    htmlEl.dataset.theme = savedTheme;
+  }
+
   const syncThemeLabel = () => {
     const isDark = htmlEl.dataset.theme === 'dark';
     themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
   };
 
-  syncThemeLabel();
-
-  themeToggle.addEventListener('click', () => {
-    const nextTheme = htmlEl.dataset.theme === 'dark' ? 'light' : 'dark';
-    htmlEl.dataset.theme = nextTheme;
-    localStorage.setItem('theme', nextTheme);
+  if (themeToggle) {
     syncThemeLabel();
-  });
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = htmlEl.dataset.theme === 'dark' ? 'light' : 'dark';
+      htmlEl.dataset.theme = nextTheme;
+      localStorage.setItem('theme', nextTheme);
+      syncThemeLabel();
+    });
+  }
 
   /* Navbar scrolled state */
-  const syncHeaderState = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
-  };
+  if (header) {
+    const syncHeaderState = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
 
-  syncHeaderState();
-  window.addEventListener('scroll', syncHeaderState, { passive: true });
+    syncHeaderState();
+    window.addEventListener('scroll', syncHeaderState, { passive: true });
+  }
 
   /* Mobile menu */
   const isMenuOpen = () => navMenu.classList.contains('is-open');
@@ -70,35 +80,37 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
 
-  menuToggle.addEventListener('click', () => setMenu(!isMenuOpen()));
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener('click', () => setMenu(!isMenuOpen()));
 
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
-  });
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
 
-  const logo = document.querySelector('.logo');
-  if (logo) {
-    logo.addEventListener('click', () => setMenu(false));
+    const logo = document.querySelector('.logo');
+    if (logo) {
+      logo.addEventListener('click', () => setMenu(false));
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isMenuOpen()) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!isMenuOpen()) return;
+      if (navMenu.contains(event.target) || menuToggle.contains(event.target)) return;
+      setMenu(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 900 && isMenuOpen()) {
+        setMenu(false);
+      }
+    });
   }
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isMenuOpen()) {
-      setMenu(false);
-      menuToggle.focus();
-    }
-  });
-
-  document.addEventListener('click', (event) => {
-    if (!isMenuOpen()) return;
-    if (navMenu.contains(event.target) || menuToggle.contains(event.target)) return;
-    setMenu(false);
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth >= 900 && isMenuOpen()) {
-      setMenu(false);
-    }
-  });
 
   /* Active nav link highlighting */
   const sections = Array.from(document.querySelectorAll('main section[id]'));
