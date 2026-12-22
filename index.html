@@ -91,12 +91,62 @@
         <header class="section-head reveal" data-delay="0">
           <p class="section-eyebrow">Featured Projects</p>
           <h2 class="section-heading">Featured Projects</h2>
-          <p class="section-subtitle">Real products built for real users</p>
         </header>
 
         <!-- TODO: replace the placeholder screenshots in assets/ with real project captures. -->
         <div class="projects-grid">
           <div class="reveal" data-delay="0">
+            <article class="project-card">
+              <div class="browser-frame">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                </div>
+                <img src="assets/teams.png" class="project-shot project-shot--teams"
+                  alt="HackMate dashboard showing the welcome banner, team filters, and hackathon team cards"
+                  width="800" height="500" loading="lazy">
+              </div>
+
+              <h3 class="project-title">HackMate</h3>
+              <p class="project-description">Team finder for hackathons: sign up with your skills and Discord username,
+                create or join teams, and manage join requests. Team project: I built the backend and front-to-back
+                integration.</p>
+              <p class="project-credit">Design: teammates on Discord, jalil_z7 and .senzaku</p>
+              <ul class="project-tags" role="list" aria-label="Technologies used">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>MongoDB</li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://l3zaz-hackmate.netlify.app/#/login" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary project-btn">
+                  Live Demo
+                  <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true" focusable="false">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+                <a href="https://github.com/sir-mitichedev/L3zaz-minihack" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-outline project-btn">
+                  GitHub
+                  <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true" focusable="false">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal" data-delay="1">
             <article class="project-card">
               <div class="browser-frame">
                 <div class="browser-bar" aria-hidden="true">
@@ -118,7 +168,7 @@
               </ul>
 
               <div class="project-actions">
-                <a href="https://hotel-booking-system.example.com" target="_blank" rel="noopener noreferrer"
+                <a href="https://hotel-reservationsys.netlify.app/" target="_blank" rel="noopener noreferrer"
                   class="btn btn-primary project-btn">
                   Live Demo
                   <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
@@ -128,53 +178,7 @@
                     <path d="M8 7h9v9" />
                   </svg>
                 </a>
-                <a href="https://github.com/your-username/hotel-booking-system" target="_blank"
-                  rel="noopener noreferrer" class="btn btn-outline project-btn">
-                  GitHub
-                  <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true" focusable="false">
-                    <path d="M7 17 17 7" />
-                    <path d="M8 7h9v9" />
-                  </svg>
-                </a>
-              </div>
-            </article>
-          </div>
-
-          <div class="reveal" data-delay="1">
-            <article class="project-card">
-              <div class="browser-frame">
-                <div class="browser-bar" aria-hidden="true">
-                  <span class="browser-dot"></span>
-                  <span class="browser-dot"></span>
-                  <span class="browser-dot"></span>
-                </div>
-                <img src="assets/tech-support.png" alt="Tech Support Services plans and features page" width="800"
-                  height="500" loading="lazy">
-              </div>
-
-              <h3 class="project-title">Tech Support Services Page</h3>
-              <p class="project-description">High-converting service landing page crafted to clarify support plans and
-                drive client inquiries.</p>
-              <ul class="project-tags" role="list" aria-label="Technologies used">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-              </ul>
-
-              <div class="project-actions">
-                <a href="https://tech-support-services.example.com" target="_blank" rel="noopener noreferrer"
-                  class="btn btn-primary project-btn">
-                  Live Demo
-                  <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true" focusable="false">
-                    <path d="M7 17 17 7" />
-                    <path d="M8 7h9v9" />
-                  </svg>
-                </a>
-                <a href="https://github.com/your-username/tech-support-services-page" target="_blank"
+                <a href="https://github.com/sir-mitichedev/hotel-reservation-systemm" target="_blank"
                   rel="noopener noreferrer" class="btn btn-outline project-btn">
                   GitHub
                   <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
@@ -196,21 +200,21 @@
                   <span class="browser-dot"></span>
                   <span class="browser-dot"></span>
                 </div>
-                <img src="assets/students.png" alt="Computer Science Students Support Platform resource library"
-                  width="800" height="500" loading="lazy">
+                <img src="assets/tech-support.png" alt="Tech Support Services plans and features page" width="800"
+                  height="500" loading="lazy">
               </div>
 
-              <h3 class="project-title">Computer Science Students Support Platform</h3>
-              <p class="project-description">Centralized study resources platform serving hundreds of students with
-                curated notes and guides.</p>
+              <h3 class="project-title">Tech Support Services Page</h3>
+              <p class="project-description">High-converting service landing page crafted to clarify support plans and
+                drive client inquiries.</p>
               <ul class="project-tags" role="list" aria-label="Technologies used">
-                <li>React.js</li>
-                <li>Node.js</li>
-                <li>MongoDB</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
               </ul>
 
               <div class="project-actions">
-                <a href="https://students-support-platform.example.com" target="_blank" rel="noopener noreferrer"
+                <a href="https://sharky-it.netlify.app/" target="_blank" rel="noopener noreferrer"
                   class="btn btn-primary project-btn">
                   Live Demo
                   <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
@@ -220,7 +224,52 @@
                     <path d="M8 7h9v9" />
                   </svg>
                 </a>
-                <a href="https://github.com/your-username/students-support-platform" target="_blank"
+                <a href="https://github.com/sir-mitichedev/Landing-page" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-outline project-btn">
+                  GitHub
+                  <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true" focusable="false">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="reveal" data-delay="3">
+            <article class="project-card">
+              <div class="browser-frame">
+                <div class="browser-bar" aria-hidden="true">
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                  <span class="browser-dot"></span>
+                </div>
+                <img src="assets/students.png" alt="Computer Science Students Support Platform resource library"
+                  width="800" height="500" loading="lazy">
+              </div>
+
+              <h3 class="project-title">Computer Science Students Support Platform</h3>
+              <p class="project-description">Centralized study resources platform serving hundreds of students with
+                curated notes and guides.</p>
+              <ul class="project-tags" role="list" aria-label="Technologies used">
+                <li>React.js</li>
+                <li>CSS</li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://infol1.netlify.app/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-primary project-btn">
+                  Live Demo
+                  <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true" focusable="false">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+                <a href="https://github.com/sir-mitichedev/CS-resources-platform" target="_blank"
                   rel="noopener noreferrer" class="btn btn-outline project-btn">
                   GitHub
                   <svg class="project-btn-icon" viewBox="0 0 24 24" width="15" height="15" fill="none"

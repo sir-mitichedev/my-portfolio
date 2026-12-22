@@ -1,8 +1,8 @@
 const CONFIG = {
   name: "Sir Mitiche",
   fullName: "Abderrahmane Mitiche",
-  email: "sir.mitichedev@example.com",
-  whatsapp: "https://wa.me/0670454333",
+  email: "sir.mitichedev@gmail.com",
+  whatsapp: "https://wa.me/213670454333",
   github: "https://github.com/sir-mitichedev",
   telegram: "https://t.me/sir_Mitiche",
 };
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fillLink('contact-whatsapp', CONFIG.whatsapp);
   fillLink('contact-email', `mailto:${CONFIG.email}`, CONFIG.email);
   fillLink('contact-github', CONFIG.github, displayLink(CONFIG.github));
-  fillLink('contact-telegram', CONFIG.telegram, displayLink(CONFIG.telegram));
+  fillLink('contact-telegram', CONFIG.telegram);
 
   /* Theme toggle */
   const savedTheme = localStorage.getItem('theme');

@@ -501,7 +501,7 @@ html[data-theme="dark"] .portrait-frame::after {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 32px;
 }
@@ -566,8 +566,27 @@ html[data-theme="dark"] .portrait-frame::after {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Letterbox backgrounds matched to each screenshot's own background */
+.project-shot--teams {
+  background: linear-gradient(to bottom, #2E2740, #2A2A2D);
+}
+
+.project-shot--hotel {
+  background: linear-gradient(to bottom, #FFFFFF, #FAF9F6);
+}
+
+.project-shot--students {
+  background: linear-gradient(to bottom, #221A3B, #291B48);
+}
+
+.project-shot--tech-support {
+  background:
+    linear-gradient(#F8F6E5, #F8F6E5) top / 100% 50% no-repeat,
+    linear-gradient(90deg, #F8F6E5 0 51.3%, #FFDCDC 51.3% 100%) bottom / 100% 50% no-repeat;
 }
 
 .project-title {
@@ -584,6 +603,13 @@ html[data-theme="dark"] .portrait-frame::after {
   color: var(--text-muted);
   font-size: 0.9375rem;
   line-height: 1.65;
+}
+
+.project-credit {
+  margin: -8px 0 18px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .project-tags {
@@ -652,12 +678,6 @@ html[data-theme="dark"] .project-tags li {
   --reveal-delay: 240ms;
 }
 
-@media (max-width: 1023px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 719px) {
   .projects-section {
     padding: 72px 0 88px;
@@ -713,8 +733,19 @@ html[data-theme="dark"] .project-tags li {
 }
 
 html[data-theme="dark"] .services-panel--services {
-  background-color: var(--surface);
-  background-image: none;
+  background-color: #35202F;
+  background-image: linear-gradient(135deg, #4A2A3A, #35202F);
+  border-color: #6B3D4E;
+}
+
+html[data-theme="dark"] .services-panel--services .panel-title,
+html[data-theme="dark"] .services-panel--services .service-title {
+  color: #FAF5FF;
+}
+
+html[data-theme="dark"] .services-panel--services .panel-intro,
+html[data-theme="dark"] .services-panel--services .service-description {
+  color: #E3D0DC;
 }
 
 .panel-title {
@@ -762,8 +793,8 @@ html[data-theme="dark"] .services-panel--services {
 }
 
 html[data-theme="dark"] .service-icon {
-  color: var(--secondary);
-  background-color: var(--bg);
+  color: #F49B7A;
+  background-color: #16121A;
 }
 
 .service-title {
